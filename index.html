@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Itim&display=swap" rel="stylesheet">
+    <title>Seating Arrangements</title>
+    <link rel="icon" type="image/x-icon" href="./assets/Logo_last.png" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: url("assets/Backgrounds.png");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            object-fit: cover;
+            min-height: 100vh;
+        }
+
+        #heading {
+            text-align: center;
+            background-color: whitesmoke;
+            padding: 10px 20px;
+            margin: 10px auto;
+            color: black;
+            font-size: 2em;
+            font-weight: 600;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            width: fit-content;
+            border-radius: 10px;
+        }
+
+        .activity {
+            margin: 20px auto;
+            padding: 0 2%;
+            display: flex;
+            gap: 2%;
+            align-items: flex-start;
+        }
+
+        /* Question Buttons Sidebar - 6% */
+        .sidebar {
+            width: 100px;
+            height: fit-content;
+            max-height: 65vh;
+            overflow-y: auto;
+        }
+
+        .sidebar h3 {
+            color: white;
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .questionButtons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        
+       .qBtn {
+            padding: 12% 9%;
+            border: none;
+            border-radius: 10px;
+            background-color: #f5f5f5; /* Grayish white background */
+            color: black;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            width: 85%;
+            text-align: center;
+            box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.8); /* Dark shadow bottom right */
+            position: relative;
+        }
+
+        .qBtn:hover {
+            background-color: #e8e8e8;
+            transform: translateY(-1px);
+            box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.7);
+        }
+
+        .qBtn.active {
+            background-color: #f5f5f5;
+            box-shadow: none; /* Remove shadow when active */
+            border: 3px solid #000; /* Dark black outline */
+            transform: translateY(2px); /* Pressed effect */
+        }
+
+        .qBtn:active {
+            box-shadow: none;
+            border: 3px solid #000;
+            transform: translateY(2px);
+        }
+
+        /* Story Section - 45% */
+        .storySection {
+            flex: 0 0 45%;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            max-height: 70vh;
+            min-height: 60vh;
+            overflow-y: auto;
+        }
+
+        .storyContent {
+            font-size: 1.4em;
+            line-height: 1.8;
+            color: #333;
+        }
+
+        .storyContent p {
+            margin-bottom: 15px;
+        }
+
+        .storyContent strong {
+            color: #667eea;
+        }
+
+        /* Question Section - 45% */
+        .questionSection {
+            flex: 0 0 45%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .questionContainer {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .questionText {
+            font-size: 1.4em;
+            margin-bottom: 25px;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .optionGrid {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex: 1;
+        }
+
+        .optionBtn {
+            padding: 20px;
+            border: 3px solid #ddd;
+            border-radius: 15px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.3em;
+            text-align: left;
+            position: relative;
+        }
+
+        .optionBtn:hover {
+            border-color: #667eea;
+            background: #f8f9ff;
+            transform: translateX(5px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .optionBtn.correct {
+            background: #d4edda;
+            border-color: #4CAF50;
+            color: #155724;
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.4);
+        }
+
+        .optionBtn.incorrect {
+            background: #f8d7da;
+            border-color: #f44336;
+            color: #721c24;
+            box-shadow: 0 8px 25px rgba(244, 67, 54, 0.4);
+        }
+
+        .feedbackSection {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .feedbackText {
+            font-size: 1.2em;
+            font-weight: bold;
+            flex: 1;
+        }
+
+        .emoji {
+            font-size: 1.5em;
+            margin-right: 10px;
+        }
+
+        .nextBtn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            background: linear-gradient(45deg, #4CAF50, #45a049);
+            color: white;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .nextBtn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(76, 175, 80, 0.4);
+        }
+
+        .finalScreen {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 400px;
+            background: linear-gradient(45deg, #4CAF50, #45a049);
+            border-radius: 20px;
+            color: white;
+            font-size: 2em;
+            text-align: center;
+        }
+
+        /* Scrollbar styling */
+        .storySection::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        .storySection::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .storySection::-webkit-scrollbar-thumb {
+            background: #667eea;
+            border-radius: 10px;
+        }
+
+        .storySection::-webkit-scrollbar-thumb:hover {
+            background: #764ba2;
+        }
+
+        /* Question Container Scrollbar styling */
+        .questionContainer::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        .questionContainer::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .questionContainer::-webkit-scrollbar-thumb {
+            background: #667eea;
+            border-radius: 10px;
+        }
+
+        .questionContainer::-webkit-scrollbar-thumb:hover {
+            background: #764ba2;
+        }
+        /* Final full screen mode */
+.fullscreen-final .sidebar,
+.fullscreen-final .storySection {
+    display: none !important;
+}
+
+.fullscreen-final .questionSection {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+}
+
+.fullscreen-final .questionContainer {
+    max-height: none;
+    height: 70vh;
+}
+
+
+        /* Responsive design */
+        
+    </style>
+</head>
+
+<body>
+    <div class="header" style="
+      width: auto;
+      box-shadow: 5px 5px 10px rgb(0, 0, 0);
+      padding-bottom: 10px;
+      background-color: white;
+    ">
+        <img src="./assets/Logo.png" width="5%" style="float: left; margin-top: 25px; text-align: left"
+            class="img-responsive" />
+        <span>
+            <img src="./assets/header.png" width="30%" height="" class="img-responsive" style="text-align: left" />
+        </span>
+    </div>
+    <div>
+        <p id="heading">Seating Arrangements</p>
+    </div>
+
+    <div class="activity">
+        <!-- Left Sidebar - Question Buttons (6%) -->
+        <div class="sidebar">
+            <div class="questionButtons" id="questionButtons"></div>
+        </div>
+
+        <!-- Middle - Story Section (45%) -->
+        <div class="storySection">
+            <div class="storyContent" id="storyContent"></div>
+        </div>
+
+        <!-- Right - Question Section (45%) -->
+        <div class="questionSection">
+            <div class="questionContainer">
+                <div id="questionContent" class="questionContent"></div>
+
+                <div class="finalScreen" id="finalScreen" style="display:none;">
+                    <div>
+                        <h2>🎉 Well Done!</h2>
+                        <p>You've completed all questions!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentIndex = 0;
+        let selectedAnswer = null;
+        let data = [
+  {
+    "questionNo": "Q1",
+    "story": "<b>Case 1:</b><br>Six girls are sitting in a circle facing to the centre of the circle. They are P, Q, R, S, T and V. T is not between Q and S but some other one. P is next to the left of V. R is 4th to the right of P.",
+    "question": "Which of the following statement is not true ?",
+    "options": [
+      "S is just next to the right of R",
+      "T is just next to the right of V",
+      "R is second to the left of T",
+      "P is second to the right of R"
+    ],
+    "correct": 2
+  },
+  {
+    "questionNo": "Q2",
+    "story": "<b>Case 1:</b><br>Six girls are sitting in a circle facing to the centre of the circle. They are P, Q, R, S, T and V. T is not between Q and S but some other one. P is next to the left of V. R is 4th to the right of P.",
+    "question": "If P and R interchange their positions then which of the following pair will sit together ?",
+    "options": ["RT", "PV", "VT", "QV"],
+    "correct": 2
+  },
+  {
+    "questionNo": "Q3",
+    "story": "<b>Case 1:</b><br>Six girls are sitting in a circle facing to the centre of the circle. They are P, Q, R, S, T and V. T is not between Q and S but some other one. P is next to the left of V. R is 4th to the right of P.",
+    "question": "What is the position of T?",
+    "options": [
+      "Just next to the right of Q",
+      "Second to the left of P",
+      "Between Q and R",
+      "To the immediate right of V"
+    ],
+    "correct": 3
+  },
+  {
+    "questionNo": "Q4",
+    "story": "<b>Case 1:</b><br>Six girls are sitting in a circle facing to the centre of the circle. They are P, Q, R, S, T and V. T is not between Q and S but some other one. P is next to the left of V. R is 4th to the right of P.",
+    "question": "Which one is sitting just right to the V?",
+    "options": ["P", "T", "R", "S/Q"],
+    "correct": 1
+  },
+  {
+    "questionNo": "Q5",
+    "story": "<b>Case 2:</b><br>8 persons E, F, G, H, I, J, K and L are seated around a square table - two on each side.<ul><li>There are 3 ladies who are not seated next to each other.</li><li>J is between L and F.</li><li>G is between I and F.</li><li>H, a lady member is second to the left of J.</li><li>F, a male member is seated opposite to E, a lady member.</li><li>There is a lady member between F and I.</li></ul>",
+    "question": "Who among the following is to the immediate left of F ?",
+    "options": ["G", "I", "J", "H"],
+    "correct": 2
+  },
+  {
+    "questionNo": "Q6",
+    "story": "<b>Case 2:</b><br>8 persons E, F, G, H, I, J, K and L are seated around a square table - two on each side.<ul><li>There are 3 ladies who are not seated next to each other.</li><li>J is between L and F.</li><li>G is between I and F.</li><li>H, a lady member is second to the left of J.</li><li>F, a male member is seated opposite to E, a lady member.</li><li>There is a lady member between F and I.</li></ul>",
+    "question": "What is true about J and K?",
+    "options": [
+      "J is male, K is female",
+      "J is female, K is male",
+      "Both are female",
+      "Both are male"
+    ],
+    "correct": 3
+  },
+  {
+    "questionNo": "Q7",
+    "story": "<b>Case 2:</b><br>8 persons E, F, G, H, I, J, K and L are seated around a square table - two on each side.<ul><li>There are 3 ladies who are not seated next to each other.</li><li>J is between L and F.</li><li>G is between I and F.</li><li>H, a lady member is second to the left of J.</li><li>F, a male member is seated opposite to E, a lady member.</li><li>There is a lady member between F and I.</li></ul>",
+    "question": "How many people are seated between K and F?",
+    "options": ["3", "2", "1", "0"],
+    "correct": 0
+  },
+  {
+    "questionNo": "Q8",
+    "story": "<b>Case 2:</b><br>8 persons E, F, G, H, I, J, K and L are seated around a square table - two on each side.<ul><li>There are 3 ladies who are not seated next to each other.</li><li>J is between L and F.</li><li>G is between I and F.</li><li>H, a lady member is second to the left of J.</li><li>F, a male member is seated opposite to E, a lady member.</li><li>There is a lady member between F and I.</li></ul>",
+    "question": "Who among the following are three lady members ?",
+    "options": ["E, H and J", "E, F and G", "E, H and G", "C, H and J"],
+    "correct": 2
+  },
+  {
+    "questionNo": "Q9",
+    "story": "<b>Case 2:</b><br>8 persons E, F, G, H, I, J, K and L are seated around a square table - two on each side.<ul><li>There are 3 ladies who are not seated next to each other.</li><li>J is between L and F.</li><li>G is between I and F.</li><li>H, a lady member is second to the left of J.</li><li>F, a male member is seated opposite to E, a lady member.</li><li>There is a lady member between F and I.</li></ul>",
+    "question": "Who among the following is seated between E and H ?",
+    "options": ["F", "I", "K", "Cannot be determined"],
+    "correct": 2
+  },
+  {
+    "questionNo": "Q10",
+    "story": "<b>Case 3:</b><br>A, B, C, D, E, F and G are sitting in a row facing North :<ul><li>F is to the immediate right of E.</li><li>E is 4th to the right of G.</li><li>C is the neighbour of B and D.</li><li>The person who is third to the left of D is at one of the ends.</li></ul>",
+    "question": "Who is to the left of C?",
+    "options": ["Only B", "G, B and D", "G and B", "D, E, F and A"],
+    "correct": 2
+  },
+  {
+    "questionNo": "Q11",
+    "story": "<b>Case 3:</b><br>A, B, C, D, E, F and G are sitting in a row facing North :<ul><li>F is to the immediate right of E.</li><li>E is 4th to the right of G.</li><li>C is the neighbour of B and D.</li><li>The person who is third to the left of D is at one of the ends.</li></ul>",
+    "question": "Which of the following statement is not true ?",
+    "options": [
+      "E is to the immediate left of D",
+      "A is at one of the ends",
+      "G is to the immediate left of B",
+      "F is second to the right of D"
+    ],
+    "correct": 0
+  },
+  {
+    "questionNo": "Q12",
+    "story": "<b>Case 3:</b><br>A, B, C, D, E, F and G are sitting in a row facing North :<ul><li>F is to the immediate right of E.</li><li>E is 4th to the right of G.</li><li>C is the neighbour of B and D.</li><li>The person who is third to the left of D is at one of the ends.</li></ul>",
+    "question": "Who are the neighbours of B?",
+    "options": ["C and D", "C and G", "G and F", "C and E"],
+    "correct": 1
+  },
+  {
+    "questionNo": "Q13",
+    "story": "<b>Case 3:</b><br>A, B, C, D, E, F and G are sitting in a row facing North :<ul><li>F is to the immediate right of E.</li><li>E is 4th to the right of G.</li><li>C is the neighbour of B and D.</li><li>The person who is third to the left of D is at one of the ends.</li></ul>",
+    "question": "What is the position of A?",
+    "options": ["Between E and D", "Extreme left", "Centre", "Extreme right"],
+    "correct": 3
+  },
+  {
+    "questionNo": "Q14",
+    "story": "<b>Case 4:</b><br>A ,B, C, D and E are five men sitting in a line facing to the south - while M, N, O, P and Q are five ladies sitting in a second line parallel to the first line and are facing to the North.<ul><li>B who is just next to the left of D, is opposite to Q.</li><li>C and N are diagonally opposite to each other.</li><li>E is opposite to O who is just next right of M.</li><li>P who is just to the left of Q, is opposite to D.</li><li>M is at one end of the line.</li></ul>",
+    "question": "Who is sitting third to the right of O?",
+    "options": ["Q", "N", "M", "Data inadequate"],
+    "correct": 1
+  },
+  {
+    "questionNo": "Q15",
+    "story": "<b>Case 4:</b><br>A ,B, C, D and E are five men sitting in a line facing to the south - while M, N, O, P and Q are five ladies sitting in a second line parallel to the first line and are facing to the North.<ul><li>B who is just next to the left of D, is opposite to Q.</li><li>C and N are diagonally opposite to each other.</li><li>E is opposite to O who is just next right of M.</li><li>P who is just to the left of Q, is opposite to D.</li><li>M is at one end of the line.</li></ul>",
+    "question": "If B shifts to the place of E, E shifts to the place of Q, and Q shifts to the place of B, then who will be the second to the left of the person opposite to O ?",
+    "options": ["Q", "P", "E", "D"],
+    "correct": 0
+  },
+  {
+    "questionNo": "Q16",
+    "story": "<b>Case 4:</b><br>A ,B, C, D and E are five men sitting in a line facing to the south - while M, N, O, P and Q are five ladies sitting in a second line parallel to the first line and are facing to the North.<ul><li>B who is just next to the left of D, is opposite to Q.</li><li>C and N are diagonally opposite to each other.</li><li>E is opposite to O who is just next right of M.</li><li>P who is just to the left of Q, is opposite to D.</li><li>M is at one end of the line.</li></ul>",
+    "question": "If O and P, A and E and B and Q interchange their positions, then who will be the second person to the right of the person who is opposite to the person second to the right of P ?",
+    "options": ["D", "A", "E", "O"],
+    "correct": 1
+  },
+  {
+    "questionNo": "Q17",
+    "story": "<b>Case 4:</b><br>A ,B, C, D and E are five men sitting in a line facing to the south - while M, N, O, P and Q are five ladies sitting in a second line parallel to the first line and are facing to the North.<ul><li>B who is just next to the left of D, is opposite to Q.</li><li>C and N are diagonally opposite to each other.</li><li>E is opposite to O who is just next right of M.</li><li>P who is just to the left of Q, is opposite to D.</li><li>M is at one end of the line.</li></ul>",
+    "question": "Who is sitting just opposite to N?",
+    "options": ["B", "A", "C", "D"],
+    "correct": 1
+  },
+  {
+    "questionNo": "Q18",
+    "story": "<b>Case 5:</b><br>Six friends P, Q, R, S, T and U are sitting around the hexagonal table each at one corner and are facing the centre of the hexagonal.<ul><li>P is second to the left of U.</li><li>Q is a neighbour of R and S. </li><<li>T is second to the left of S.</li><ul>",
+    "question": "Which one is sitting opposite to P? ",
+    "options": ["R", "T", "Q", "S"],
+    "correct": 3
+  },
+  {
+    "questionNo": "Q19",
+    "story": "<b>Case 6:</b><br>There are six houses in a row.<ul><li>Mr. Lal has Mr. Bhasin and Mr. Sachdeva as neighbours.</li><li>Mr. Bhatia has Mr. Gupta and Mr. Sharma as neighbours.</li><li>Mr. Gupta's house is not next to Mr. Bhasin or Mr. Sachdeva and</li><li>Mr. Sharma does not live next to Mr. Sachdeva. </li></ul>",
+    "question": "Who are Mr. Bhasin's next-door neighbours?",
+    "options": [
+      "Mr. Lal and Mr. Bhasin",
+      "Mr. Lal and Mr. Sharma",
+      "Mr. Sachdeva and Mr. Lal",
+      "Only Mr. Lal"
+    ],
+    "correct": 1
+  },
+  {
+    "questionNo": "Q20",
+    "story": "<b>Case 7:</b><br>Eleven students A, B, C, D, E, F, G, H, I, J and K are sitting in a row of the class facing the teacher.<ul><li>D, who is to the immediate left of F, is second to the right of C. </li><li>A, is second to the right of E, who is at one of the ends. </li><li>J is the immediate neighbours of A and B and third to the left of G. </li><li>H is to the immediate left of D and third to the right of I. </li></ul>",
+    "question": "If E and D, C and B, A and H & K and F interchange their positions, which of the following pairs of students is sitting at the end?",
+    "options": ["D and E", "D and K", "E and F", "K and F"],
+    "correct": 1
+  }
+]
+
+        window.onload = () => {
+            renderButtons();
+            renderStory();
+            renderQuestion();
+        };
+
+        function renderButtons() {
+            const container = document.getElementById('questionButtons');
+            container.innerHTML = '';
+            data.forEach((item, index) => {
+                const btn = document.createElement('button');
+                btn.innerText = item.questionNo;
+                btn.className = 'qBtn' + (index === currentIndex ? ' active' : '');
+                btn.onclick = () => {
+                    currentIndex = index;
+                    selectedAnswer = null;
+                    renderStory();
+                    renderQuestion();
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        function renderStory() {
+            const storyContent = document.getElementById('storyContent');
+            const q = data[currentIndex];
+            
+            if (q.story && Array.isArray(q.story)) {
+                storyContent.innerHTML = q.story.join('');
+            } else if (q.story) {
+                storyContent.innerHTML = q.story;
+            } else {
+                storyContent.innerHTML = '<p>No story content available.</p>';
+            }
+        }
+
+        function renderQuestion() {
+            const questionContent = document.getElementById('questionContent');
+            const finalScreen = document.getElementById('finalScreen');
+
+            if (currentIndex >= data.length) {
+    questionContent.style.display = 'none';
+    finalScreen.style.display = 'flex';
+
+    // Enable full screen final view
+    document.querySelector('.activity').classList.add('fullscreen-final');
+
+    return;
+}
+
+
+            const q = data[currentIndex];
+            let html = '';
+
+            html += `<h3 class='questionText'>${q.question}</h3>`;
+            html += `<div class="optionGrid">`;
+            
+            q.options.forEach((opt, idx) => {
+                html += `<button class="optionBtn" onclick="handleOptionClick(${idx})">${opt}</button>`;
+            });
+
+            html += `</div>`;
+            html += `<div class="feedbackSection">
+                        <p class="feedbackText" id="feedbackText"></p>
+                        <button class="nextBtn" id="nextBtn" style="display:none;" onclick="handleNext()">Next</button>
+                     </div>`;
+
+            questionContent.innerHTML = html;
+            questionContent.style.display = 'block';
+            finalScreen.style.display = 'none';
+            renderButtons();
+        }
+
+        function handleOptionClick(index) {
+            if (selectedAnswer !== null) return;
+
+            selectedAnswer = index;
+            const q = data[currentIndex];
+            const feedback = document.getElementById('feedbackText');
+            const nextBtn = document.getElementById('nextBtn');
+            const optionBtns = document.querySelectorAll('.optionBtn');
+
+            optionBtns.forEach((btn) => {
+                btn.style.pointerEvents = 'none';
+            });
+
+            if (index === q.correct) {
+                optionBtns[index].classList.add('correct');
+                feedback.innerHTML = `<span class='emoji'>✅</span> Correct! Great job!`;
+                feedback.style.color = '#4CAF50';
+                nextBtn.innerText = currentIndex + 1 < data.length ? 'Next' : 'Finish';
+                nextBtn.style.display = 'block';
+            } else {
+                optionBtns[index].classList.add('incorrect');
+                feedback.innerHTML = `<span class='emoji'>❌</span> Try again!`;
+                feedback.style.color = '#f44336';
+
+                optionBtns.forEach((btn, idx) => {
+                    if (idx !== index) {
+                        btn.style.pointerEvents = 'auto';
+                    }
+                });
+                selectedAnswer = null;
+            }
+        }
+
+        function handleNext() {
+            if (currentIndex + 1 < data.length) {
+                currentIndex++;
+                selectedAnswer = null;
+                renderStory();
+                renderQuestion();
+            } else {
+                currentIndex++;
+                renderQuestion();
+            }
+        }
+    </script>
+</body>
+
+</html>
